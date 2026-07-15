@@ -1,31 +1,48 @@
-# vinext-starter
+# Rodri｜掌控比赛的人
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+一个介绍罗德里·埃尔南德斯的多页 Next.js 专题站，包含人物档案、职业轨迹、战术实验室、数据和关键时刻。
 
 ## Prerequisites
 
 - Node.js `>=22.13.0`
 
-## Quick Start
+## 本地开发
 
 ```bash
 npm install
 npm run dev
-npm run build
 ```
 
-This starter does not use `wrangler.jsonc`.
+默认使用 Next.js 开发服务器：`http://localhost:3000`。
 
-## Included Shape
+## Vercel 部署
 
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+项目根目录已包含 `vercel.json`，Vercel 会按 Next.js 项目运行：
+
+```bash
+npm ci
+npm run build
+npm run start
+```
+
+将仓库导入 Vercel 后，保持以下设置即可：
+
+- Framework Preset：Next.js
+- Install Command：`npm ci`
+- Build Command：`npm run build`
+- Output Directory：留空，交给 Next.js 默认处理
+
+不要在 `vercel.json` 中配置静态 `outputDirectory`；Next.js 的页面、路由和服务端输出由 Vercel 自动处理。
+
+## 页面结构
+
+- `/` 首页
+- `/profile` 球员档案
+- `/career` 职业轨迹
+- `/tactics` 战术实验室
+- `/honours` 荣誉与数据
+- `/moments` 关键时刻
+- `/sources` 资料库
 
 ## Workspace Auth Headers
 
@@ -85,14 +102,18 @@ or enforce explicit server-side membership or allowlist checks.
 Use SIWC for account pages, user-specific dashboards, saved records, and write
 actions tied to the current ChatGPT user. Leave public content anonymous.
 
-## Useful Commands
+## 常用命令
 
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
+- `npm run dev`: 启动 Next.js 本地开发
+- `npm run build`: 执行 Vercel 使用的 Next.js 生产构建
+- `npm run start`: 启动生产构建
+- `npm test`: 验证兼容 Sites 的渲染测试
+- `npm run db:generate`: 生成 Drizzle migration
 
-## Learn More
+## 兼容入口
 
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+项目保留了原有的 Sites/Cloudflare 兼容文件；需要运行旧的 vinext 构建时使用：
+
+```bash
+npm run build:sites
+```
